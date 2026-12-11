@@ -1,0 +1,70 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install project dependencies",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"ci"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run tests and lint",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"npm test && npm run lint"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build production app",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify build with placeholder config",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"set GROQ_API_KEY=placeholder&&set GEMINI_API_KEY=placeholder&&set DATABASE_URL=postgres://user:pass@127.0.0.1:5432/db&&set SUPABASE_SERVICE_ROLE_KEY=placeholder&&set CRON_SECRET=placeholder&&set NEXT_PUBLIC_SUPABASE_URL=https://example.supabase.co&&set NEXT_PUBLIC_SUPABASE_ANON_KEY=placeholder&&npm run build"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start local development server (placeholder config)",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"set GROQ_API_KEY=placeholder&&set GEMINI_API_KEY=placeholder&&set DATABASE_URL=postgres://user:pass@127.0.0.1:5432/db&&set SUPABASE_SERVICE_ROLE_KEY=placeholder&&set CRON_SECRET=placeholder&&set NEXT_PUBLIC_SUPABASE_URL=https://example.supabase.co&&set NEXT_PUBLIC_SUPABASE_ANON_KEY=placeholder&&npm run dev"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Initialize upload repository",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"git init && git status --short --untracked-files=normal && git config --get user.name && git config --get user.email"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
